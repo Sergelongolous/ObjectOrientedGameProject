@@ -1,11 +1,55 @@
 
+ArrayList<sparks> Sparks;
 
+clouds[] Cloud = new clouds[80];
 
-
-void setup(){
+void setup() {
   size(400, 400);
+  noStroke();
+  Sparks = new ArrayList<sparks>();
+
+  for (int i = 0; i < Cloud.length; i++) {
+    Cloud[i] = new clouds();
+  }
 }
 
-void draw(){
-  background(255);
+void draw() {
+  fill(49, 34, 77);
+  quad(0, 0, 0, 400, 400, 400, 400, 0);
+
+  //calls for the city to be drawn
+  drawCity();
+
+  //calls for the Sparks class
+  for (sparks s : Sparks) {
+    s.move();
+    s.display();
+  }
+
+  //conditional code that flashes a "light" when you click the mouse
+  //connected to the gun's "shooting"
+  if (mousePressed) {
+    fill(255, 192, 64, 100);
+    ellipse(200, 292, 70, 70);
+    fill(255, 210, 118, 150);
+    ellipse(200, 292, 50, 50);
+    fill(255, 242, 216, 200);
+    ellipse(200, 292, 30, 30);
+  }
+
+  //calls for the gun to be drawn
+  drawGun();
+
+  //calls for the cloud class to move and show
+
+  for (int i = 0; i < Cloud.length; i++) {
+    Cloud[i].move();
+    Cloud[i].display();
+  }
+}
+
+void mousePressed() {
+  for (int i = 0; i < 20; i++) {
+    Sparks.add(new sparks());
+  }
 }
