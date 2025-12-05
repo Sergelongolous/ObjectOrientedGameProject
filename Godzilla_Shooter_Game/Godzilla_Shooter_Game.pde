@@ -6,6 +6,7 @@ clouds[] Cloud = new clouds[80];
 void setup() {
   size(400, 400);
   noStroke();
+  noCursor();
   Sparks = new ArrayList<sparks>();
 
   for (int i = 0; i < Cloud.length; i++) {
@@ -46,6 +47,44 @@ void draw() {
     Cloud[i].move();
     Cloud[i].display();
   }
+  
+  //drawing for the target cursor
+  noFill();
+  stroke(255, 0, 0);
+  strokeWeight(3);
+  ellipse(mouseX, mouseY, 50, 50);
+  
+  beginShape();
+  vertex(mouseX + 8, mouseY);
+  vertex(mouseX - 8, mouseY);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX, mouseY + 8);
+  vertex(mouseX, mouseY - 8);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX + 30, mouseY);
+  vertex(mouseX + 20, mouseY);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX - 30, mouseY);
+  vertex(mouseX - 20, mouseY);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX, mouseY + 30);
+  vertex(mouseX, mouseY + 20);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX, mouseY - 30);
+  vertex(mouseX, mouseY - 20);
+  endShape();
+  
+  noStroke();
 }
 
 void mousePressed() {
