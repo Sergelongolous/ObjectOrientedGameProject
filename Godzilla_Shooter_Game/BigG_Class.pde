@@ -21,6 +21,10 @@ class bigG {
     if (location.y <= 80) {
       velocity = new PVector(0, 0);
     }
+    
+    if (gameState == false && keyPressed) {
+      location.y = 400;
+    }
   }
   
   void display() {
@@ -29,6 +33,10 @@ class bigG {
     //conditional code that adds a hitbox to the ong that reacts to the health bar
     if(mouseX > location.x && mouseX < location.x+180 && mouseY > location.y && mouseY < location.y+243 && mousePressed == true) {
       healthY += 5;
+    }
+    
+    if (gameState == false && keyPressed) {
+      location.y = 400;
     }
   }
 }
