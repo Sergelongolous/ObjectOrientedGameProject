@@ -1,5 +1,8 @@
 
 ArrayList<sparks> Sparks;
+float healthY;
+PImage bigG;
+bigG g;
 
 clouds[] Cloud = new clouds[80];
 
@@ -7,16 +10,24 @@ void setup() {
   size(400, 400);
   noStroke();
   noCursor();
+  g = new bigG();
+  bigG = loadImage("Godzilla_Pose_One.png");
   Sparks = new ArrayList<sparks>();
 
   for (int i = 0; i < Cloud.length; i++) {
     Cloud[i] = new clouds();
   }
+  
+  healthY = 55;
 }
 
 void draw() {
   fill(49, 34, 77);
   quad(0, 0, 0, 400, 400, 400, 400, 0);
+  
+  //calls the png for bigG
+  g.move();
+  g.display();
 
   //calls for the city to be drawn
   drawCity();
@@ -49,42 +60,28 @@ void draw() {
   }
   
   //drawing for the target cursor
-  noFill();
-  stroke(255, 0, 0);
-  strokeWeight(3);
-  ellipse(mouseX, mouseY, 50, 50);
+  drawCursor();
   
-  beginShape();
-  vertex(mouseX + 8, mouseY);
-  vertex(mouseX - 8, mouseY);
-  endShape();
+  //health bar outline and emptyness
+  fill(190);
+  quad(350, 50, 350, 350, 380, 350, 380, 50);
+  fill(0);
+  rect(355, 55, 20, 290);
   
-  beginShape();
-  vertex(mouseX, mouseY + 8);
-  vertex(mouseX, mouseY - 8);
-  endShape();
+  //actual health bar
+  fill(255, 0, 0);
+  rect(355, healthY, 20, 290);
   
-  beginShape();
-  vertex(mouseX + 30, mouseY);
-  vertex(mouseX + 20, mouseY);
-  endShape();
+  //blocker that makes the health bar look actually good
+  fill(190);
+  quad(350, 345, 350, 400, 380, 400, 380, 345);
+  fill(0);
+  quad(350, 350, 350, 400, 380, 400, 380, 350);
   
-  beginShape();
-  vertex(mouseX - 30, mouseY);
-  vertex(mouseX - 20, mouseY);
-  endShape();
-  
-  beginShape();
-  vertex(mouseX, mouseY + 30);
-  vertex(mouseX, mouseY + 20);
-  endShape();
-  
-  beginShape();
-  vertex(mouseX, mouseY - 30);
-  vertex(mouseX, mouseY - 20);
-  endShape();
-  
-  noStroke();
+  //text that tells you what to do
+  fill(255);
+  textSize(20);
+  text("Shoot Down Godzilla to Win the Game!", width/20, height/18);
 }
 
 void mousePressed() {

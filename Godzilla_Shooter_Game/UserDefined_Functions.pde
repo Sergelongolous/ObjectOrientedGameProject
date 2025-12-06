@@ -50,3 +50,43 @@ void drawGun() {
   fill(150);
   quad(130, 400, 140, 380, 260, 380, 270, 400);
 }
+
+//User-Defined function that draws the target cursor
+void drawCursor() {
+  noFill();
+  stroke(255, 0, 0);
+  strokeWeight(3);
+  ellipse(mouseX, mouseY, 50, 50);
+  
+  beginShape();
+  vertex(mouseX + 8, mouseY);
+  vertex(mouseX - 8, mouseY);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX, mouseY + 8);
+  vertex(mouseX, mouseY - 8);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX + 30, mouseY);
+  vertex(mouseX + 20, mouseY);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX - 30, mouseY);
+  vertex(mouseX - 20, mouseY);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX, mouseY + 30);
+  vertex(mouseX, mouseY + 20);
+  endShape();
+  
+  beginShape();
+  vertex(mouseX, mouseY - 30);
+  vertex(mouseX, mouseY - 20);
+  endShape();
+  
+  noStroke();
+}
